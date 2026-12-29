@@ -32,3 +32,40 @@ GitHub → Actions → "Deploy to cPanel" → Run workflow.
   (only if it was uploaded by this workflow).
 - If FTPS fails with a TLS/certificate error, change `protocol: ftps` to `ftp`
   in the workflow (less secure; the password is then sent unencrypted).
+
+## Local preview
+
+Links use clean URLs (`/about`), which the server's `.htaccess` maps to
+`about.html`. Opening the files directly will not follow those links.
+
+## Enquiry form
+
+`enquiry.php` emails the popup and contact form to `sales@logitechelevators.com`,
+sent from `info@logitechelevators.com`. Both addresses are set at the top of the file.
+
+## Server rules to add to public_html/.htaccess
+
+`.htaccess` is not in this repo because cPanel also writes to it. Put this
+directly under the first `RewriteEngine On`:
+
+```apache
+# One address for the site: https, no www, no /index
+RewriteCond %{HTTP_HOST} ^www\.logitechelevators\.com$ [NC]
+RewriteRule ^(.*)$ https://logitechelevators.com/$1 [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^logitechelevators\.com$ [NC]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://logitechelevators.com/$1 [R=301,L,NE]
+RewriteCond %{THE_REQUEST} \s/index(\.html)?[\s?] [NC]
+RewriteRule ^index(\.html)?$ / [R=301,L]
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+</IfModule>
+```

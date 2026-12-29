@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /enquiry.php
+
+Sitemap: https://logitechelevators.com/sitemap.xml

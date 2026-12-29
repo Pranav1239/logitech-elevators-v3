@@ -283,3 +283,92 @@
 @media (max-width: 380px) {
   .home-two-hero-main h1 { font-size: 32px; line-height: 38px; }
 }
+
+/* ---------- Keep the scroll video inside its own section ----------
+   The theme makes this section static below 992px. Its absolutely positioned
+   video then covered the hero and blocked taps on "Get A Free Consultation". */
+@media (max-width: 991px) {
+  .home-two-effect { position: relative; overflow: hidden; }
+  /* Same story-image overflow as on phones, seen on tablets too */
+  .home-two-storyleft-image,
+  .home-two-storyleft-image img { max-width: 100%; }
+  body { overflow-x: clip; }
+}
+
+/* ---------- Enquiry popup ---------- */
+.hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.enq-open body { overflow: hidden; }
+.enq {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #27323a;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.enq::backdrop { background: rgba(10, 14, 18, 0.65); }
+.enq-body { padding: 28px 24px 22px; }
+.enq h2 { margin: 0 40px 6px 0; font-size: 24px; line-height: 30px; letter-spacing: 0; color: #27323a; }
+.enq p { margin: 0; font-size: 14px; line-height: 21px; letter-spacing: 0; color: #55616a; }
+.enq label { display: block; margin: 12px 0 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: #27323a; }
+.enq input:not(.hp-field), .enq select, .enq textarea {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #aab3b9;
+  border-radius: 4px;
+  background: #fff;
+  color: #27323a;
+  font: inherit;
+  font-size: 16px; /* below 16px iOS zooms the page on focus */
+  line-height: 22px;
+}
+.enq textarea { resize: vertical; }
+.enq :focus-visible { outline: 2px solid #b94a08; outline-offset: 1px; }
+.enq h2:focus { outline: none; }
+.enq-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #27323a;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.enq-submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 4px;
+  background: #b94a08;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.enq-submit:hover { background: #9a3d06; }
+.enq-submit:disabled { opacity: 0.65; cursor: default; }
+.enq .enq-error { min-height: 20px; margin-top: 6px; color: #b3261e; }
+.enq .enq-note { margin-top: 10px; font-size: 12px; line-height: 18px; }
+.enq-note a { color: inherit; text-decoration: underline; }
+.enq-done { padding: 16px 0; }
+
+/* ---------- FAQ (services page) ---------- */
+.faq-section { padding: 80px 15px; background: #27323a; }
+.faq-section h2 { margin: 12px 0 28px; }
+.faq-section details { border-top: 1px solid rgba(220, 197, 183, 0.3); }
+.faq-section details:last-child { border-bottom: 1px solid rgba(220, 197, 183, 0.3); }
+.faq-section summary { padding: 18px 0; font-size: 18px; line-height: 26px; cursor: pointer; }
+.faq-section details p { max-width: 760px; margin: 0; padding: 0 0 20px; }
+@media (max-width: 767px) { .faq-section { padding: 50px 15px; } }
