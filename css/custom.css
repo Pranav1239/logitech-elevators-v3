@@ -229,11 +229,13 @@
 @media (max-width: 767px) {
   .home-two-hero { height: auto; }
   .home-two-hero-main {
-    min-height: 92svh;
+    height: auto;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding-top: 130px;
+    justify-content: flex-start;
+    gap: 48px;
+    margin: 0 -15px; /* dark overlay reaches the screen edges */
+    padding: 130px 15px 0;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.15) 35%, rgba(0, 0, 0, 0.55) 100%);
   }
   .home-two-hero-main h1 {
@@ -372,3 +374,19 @@
 .faq-section summary { padding: 18px 0; font-size: 18px; line-height: 26px; cursor: pointer; }
 .faq-section details p { max-width: 760px; margin: 0; padding: 0 0 20px; }
 @media (max-width: 767px) { .faq-section { padding: 50px 15px; } }
+
+/* ---------- Side spacing for sections that ran to the screen edge ----------
+   1230px content + 15px each side, matching the gutters used elsewhere. */
+@media (max-width: 1260px) {
+  .home-two-about-wrapper > .home-two-about-right:only-child,
+  .home-two-cta { padding-left: 15px; padding-right: 15px; }
+}
+@media (max-width: 767px) {
+  /* Inline "span 2" styles kept this form in two columns on phones */
+  .contact-one-form-main > div { grid-column: auto !important; }
+  .contact-one-contact-details { padding-bottom: 0; }
+}
+@media (max-width: 767px) {
+  .home-two-hero.inner-hero { height: auto; }
+  .home-two-about-wrapper > .home-two-about-right:only-child { padding-top: 50px; }
+}
